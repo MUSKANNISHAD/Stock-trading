@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -12,6 +12,15 @@ const Signup = () => {
   const [password, setPassword] = useState("");
   const [username, setUserName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const redirectTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleError = (err) =>
     toast.error(err, {
@@ -52,11 +61,10 @@ const Signup = () => {
       setPassword("");
       setUserName("");
 
-      setTimeout(() => {
+      redirectTimerRef.current = setTimeout(() => {
         navigate("/login");
       }, 1800);
     } catch (error) {
-      console.error("Signup error:", error);
       const errMsg = error.response?.data?.message || "Registration failed. Please try again.";
       handleError(errMsg);
     } finally {

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -9,6 +9,15 @@ const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const redirectTimerRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (redirectTimerRef.current) {
+                clearTimeout(redirectTimerRef.current);
+            }
+        };
+    }, []);
 
     const handleError = (err) =>
         toast.error(err, {
@@ -39,12 +48,13 @@ const Login = () => {
             const { message } = res.data;
             handleSuccess(message || "Login successful!");
 
-            const targetDashboard = import.meta.env.VITE_DASHBOARD_URL || "https://dashboard-theta-one-42.vercel.app";
-            setTimeout(() => {
+            const targetDashboard =
+                (import.meta.env && import.meta.env.VITE_DASHBOARD_URL) ||
+                "https://dashboard-theta-one-42.vercel.app";
+            redirectTimerRef.current = setTimeout(() => {
                 window.location.href = targetDashboard;
             }, 1500);
         } catch (error) {
-            console.error("Login error:", error);
             const errMsg = error.response?.data?.message || "Invalid email or password. Please try again.";
             handleError(errMsg);
         } finally {
