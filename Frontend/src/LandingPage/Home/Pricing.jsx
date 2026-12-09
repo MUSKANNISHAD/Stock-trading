@@ -5,7 +5,7 @@ import "./Home.css";
 export default function Pricing() {
   return (
     <div>
-      <div className="container mt-5"></div>
+      <div className="container mt-5">
       <div className="row">
         <div className="col-4 pl-5 text-center">
           <h1>Unbeatable Pricing</h1>
@@ -26,6 +26,7 @@ export default function Pricing() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   )
