@@ -11,29 +11,23 @@ export const MyProvider = ({ children }) => {
 
     const [isLogin, setIsLogin] = useState(true);
 
-    const handleRegister = async () => {
-        try {
-            const response = await clientServer.post("/register", {
-                username,
-                email,
-                password
-            });
-            console.log("response is ", response);
-        } catch (err) {
-            console.log(err);
-        }
-    }
-    const handlelogin = async () => {
-        try {
-            const response = await clientServer.post("/login", {
-                email,
-                password
-            });
-            console.log("response is ", response);
-        } catch (err) {
-            console.log(err);
-        }
-    }
+    const handleRegister = async (username, email, password) => {
+        const response = await clientServer.post("/register", {
+            username,
+            email,
+            password
+        });
+        return response.data;
+    };
+
+    const handlelogin = async (email, password) => {
+        const response = await clientServer.post("/login", {
+            email,
+            password
+        });
+        setIsLogin(true);
+        return response.data;
+    };
 
     return (
         <MyContext.Provider

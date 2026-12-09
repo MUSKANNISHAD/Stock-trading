@@ -10,9 +10,9 @@ export default function OpenAccount() {
           <img src="/media/homeHero.png" alt="Hero Image" className="mb-5"></img>
           <h1 className="mt-5">Open a Zerodha Account</h1>
           <p>Modern Platform and apps, ₹0 investments,and flat ₹20 intraday and F&O trades.</p>
-          <button style={{ width: "30%", margin: "0 auto" }} type="button" className="btn btn-primary fs-5">
-            <Link className="SignupForm" to="/signup">Signup Now</Link>
-          </button>
+          <Link style={{ width: "30%", margin: "0 auto" }} className="btn btn-primary fs-5 SignupForm" to="/signup">
+            Signup Now
+          </Link>
         </div>
       </div>
     </div>

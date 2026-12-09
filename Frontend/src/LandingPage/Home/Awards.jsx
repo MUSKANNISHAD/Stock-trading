@@ -31,7 +31,7 @@ export default function Awards() {
               </div>
 
             </div>
-            <img src="media/pressLogos.png" alt="Press Logos" className="img-fluid mt-5"></img>
+            <img src="/media/pressLogos.png" alt="Press Logos" className="img-fluid mt-5"></img>
 
           </div>
         </div>
