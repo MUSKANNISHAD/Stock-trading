@@ -9,15 +9,23 @@ import { errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
-const defaultOrigins = [
+const prodOrigins = [
     "https://dashboard-theta-one-42.vercel.app",
-    "https://stock-trading-nwil.vercel.app",
+    "https://stock-trading-nwil.vercel.app"
+];
+
+const devOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
     "http://localhost:3000",
     "http://127.0.0.1:5173",
     "http://127.0.0.1:5174"
 ];
+
+const defaultOrigins =
+    process.env.NODE_ENV === "production"
+        ? prodOrigins
+        : [...prodOrigins, ...devOrigins];
 
 const envOrigins = [
     process.env.FRONTEND_URL,

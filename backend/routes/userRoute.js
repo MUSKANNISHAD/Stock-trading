@@ -20,25 +20,25 @@ router.post("/register", async (req, res) => {
         const trimmedUsername = typeof username === "string" ? username.trim() : "";
         const normalizedEmail = typeof email === "string" ? email.toLowerCase().trim() : "";
 
-        if (trimmedUsername.length < 2) {
+        if (trimmedUsername.length < 2 || trimmedUsername.length > 50) {
             return res.status(400).json({
-                message: "Username must be at least 2 characters long",
+                message: "Username must be between 2 and 50 characters long",
                 error: "REQUEST_ERROR"
             });
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(normalizedEmail)) {
+        if (normalizedEmail.length > 254 || !emailRegex.test(normalizedEmail)) {
             return res.status(400).json({
                 message: "Please provide a valid email address",
                 error: "REQUEST_ERROR"
             });
         }
 
-        // Enforce backend password validation (minimum 6 characters) for new registrations
-        if (typeof password !== "string" || password.length < 6) {
+        // Enforce backend password validation (6-128 characters) for new registrations
+        if (typeof password !== "string" || password.length < 6 || password.length > 128) {
             return res.status(400).json({
-                message: "Password must be at least 6 characters long",
+                message: "Password must be between 6 and 128 characters long",
                 error: "REQUEST_ERROR"
             });
         }
