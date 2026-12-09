@@ -12,9 +12,8 @@ export default function Holdings() {
     setError(null);
     try {
       const response = await ClientServer.get("/allHoldings");
-      setAllHoldings(response.data || []);
+      setAllHoldings(Array.isArray(response.data) ? response.data : []);
     } catch (err) {
-      console.error("Failed to fetch holdings:", err);
       setError(
         err?.response?.data?.message ||
         err?.message ||
@@ -193,7 +192,7 @@ export default function Holdings() {
                 </tr>
               </thead>
               <tbody>
-                {allHoldings.map((stock, index) => {
+                {allHoldings.map((stock) => {
                   const qty = Number(stock.qty) || 0;
                   const avg = Number(stock.avg) || 0;
                   const price = Number(stock.price) || 0;
@@ -201,10 +200,11 @@ export default function Holdings() {
                   const pnl = curValue - avg * qty;
                   const isStockProfit = pnl >= 0.0;
                   const profClass = isStockProfit ? "profit" : "loss";
-                  const dayClass = stock.isLoss ? "loss" : "profit";
+                  const isDayLoss = String(stock.day || "").trim().startsWith("-");
+                  const dayClass = isDayLoss ? "loss" : "profit";
 
                   return (
-                    <tr key={stock._id || index}>
+                    <tr key={stock._id || stock.name}>
                       <td>{stock.name}</td>
                       <td>{qty}</td>
                       <td>{avg.toFixed(2)}</td>

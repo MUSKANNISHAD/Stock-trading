@@ -1,6 +1,49 @@
-import React from "react";
+import { useEffect, useMemo, useState } from "react";
+import { ClientServer } from "../ClientServer.js";
+
+const formatINR = (amount) =>
+    Number(amount || 0).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    });
 
 export default function Summary() {
+    const [holdings, setHoldings] = useState([]);
+
+    useEffect(() => {
+        const fetchHoldings = async () => {
+            try {
+                const response = await ClientServer.get("/allHoldings");
+                setHoldings(Array.isArray(response.data) ? response.data : []);
+            } catch {
+                // Keep empty fallback metrics if request fails
+            }
+        };
+        fetchHoldings();
+    }, []);
+
+    const { totalInvestment, currentValue, totalPL, plPercentage, isProfit } = useMemo(() => {
+        const investment = holdings.reduce(
+            (acc, stock) => acc + (Number(stock.avg) || 0) * (Number(stock.qty) || 0),
+            0
+        );
+        const value = holdings.reduce(
+            (acc, stock) => acc + (Number(stock.price) || 0) * (Number(stock.qty) || 0),
+            0
+        );
+        const pl = value - investment;
+        const pct = investment > 0 ? (pl / investment) * 100 : 0;
+        return {
+            totalInvestment: investment,
+            currentValue: value,
+            totalPL: pl,
+            plPercentage: pct,
+            isProfit: pl >= 0,
+        };
+    }, [holdings]);
+
     return (
         <div className="summary-page">
 
@@ -84,7 +127,7 @@ export default function Summary() {
                     </div>
 
                     <span className="holdings-count">
-                        13 Stocks
+                        {holdings.length} {holdings.length === 1 ? "Stock" : "Stocks"}
                     </span>
                 </div>
 
@@ -96,12 +139,12 @@ export default function Summary() {
                             Total P&L
                         </div>
 
-                        <h3 className="profit">
-                            +₹1,550.00
+                        <h3 className={isProfit ? "profit" : "loss"}>
+                            {isProfit ? "+" : "-"}{formatINR(Math.abs(totalPL))}
                         </h3>
 
-                        <span className="profit-badge">
-                            ↗ +5.20%
+                        <span className={isProfit ? "profit-badge" : "loss-badge"}>
+                            {isProfit ? "↗ +" : "↘ "}{plPercentage.toFixed(2)}%
                         </span>
                     </div>
 
@@ -111,7 +154,7 @@ export default function Summary() {
                             Current value
                         </div>
 
-                        <h3>₹31,430.00</h3>
+                        <h3>{formatINR(currentValue)}</h3>
 
                         <div className="card-footer">
                             <span>Market value of holdings</span>
@@ -124,7 +167,7 @@ export default function Summary() {
                             Total investment
                         </div>
 
-                        <h3>₹29,880.00</h3>
+                        <h3>{formatINR(totalInvestment)}</h3>
 
                         <div className="card-footer">
                             <span>Amount invested</span>
@@ -138,15 +181,27 @@ export default function Summary() {
             <section className="portfolio-insight">
 
                 <div className="insight-icon">
-                    ↗
+                    {isProfit ? "↗" : "↘"}
                 </div>
 
                 <div>
-                    <h3>Your portfolio is in profit!</h3>
+                    <h3>
+                        {holdings.length === 0
+                            ? "No holdings yet"
+                            : isProfit
+                                ? "Your portfolio is in profit!"
+                                : "Your portfolio is currently in loss"}
+                    </h3>
                     <p>
-                        Your holdings have generated a return of
-                        <strong> 5.20% </strong>
-                        on your total investment.
+                        {holdings.length === 0 ? (
+                            "Place a BUY order from the watchlist to build your portfolio."
+                        ) : (
+                            <>
+                                Your holdings have generated a return of
+                                <strong> {plPercentage.toFixed(2)}% </strong>
+                                on your total investment.
+                            </>
+                        )}
                     </p>
                 </div>
 
