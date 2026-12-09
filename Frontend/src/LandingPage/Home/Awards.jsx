@@ -10,7 +10,7 @@ export default function Awards() {
             <img src="/media/largestBroker.svg" alt="Largest Broker Award" className="img-fluid"></img>
           </div>
           <div className="col-6 p-5">
-            <h1>Largets Stock broker in India</h1>
+            <h1>Largest Stockbroker in India</h1>
             <p className="pb-5">2+ million Zerodha clients contribute to over 15% of all retail order volumes in India daily by  trading and investing in:</p>
             <div className="row">
               <div className="col-6">

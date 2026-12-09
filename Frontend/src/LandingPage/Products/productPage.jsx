@@ -9,38 +9,37 @@ export default function productPage() {
         <div>
             <Hero />
             <LeftSection imageUrl="/media/kite.png"
-                productName="kite"
-                productDescription="Our ultra fast flagship trading platform with streaming market data,adavandced charts an elegant Ui and more.Enjoy the kite expericen seamlessly on your Android and IOS devices "
+                productName="Kite"
+                productDescription="Our ultra-fast flagship trading platform with streaming market data, advanced charts, an elegant UI, and more. Enjoy the Kite experience seamlessly on your Android and iOS devices."
                 tryDemo=""
                 learnMore=""
                 googlePlay=""
                 appStore="" />
             <RightSection
                 imageUrl="/media/console.png"
-                productDescription="The central deashboard for your Zerodha account .Gain insights into your trades and investmenst with-in depth reports and visualisations."
+                productDescription="The central dashboard for your Zerodha account. Gain insights into your trades and investments with in-depth reports and visualisations."
                 productName="Console"
                 learnMore="" />
             <LeftSection imageUrl="/media/coin.png"
                 productName="Coin"
-                productDescription="Buy direct mutual funds online,commision-free ,delivered directly to your demat account.
-                Enjoy the investment experince on your Android and IOS devices "
+                productDescription="Buy direct mutual funds online, commission-free, delivered directly to your demat account. Enjoy the investment experience on your Android and iOS devices."
                 tryDemo=""
                 learnMore=""
                 googlePlay=""
                 appStore="" />
             <RightSection
                 imageUrl="/media/kiteconnect.png"
-                productDescription="Build Powerful trading platforms and experince with our super simple http/JSON APIs.if you are a startup ,build your investment appand showcase it our clientbase."
+                productDescription="Build powerful trading platforms and experiences with our super simple HTTP/JSON APIs. If you are a startup, build your investment app and showcase it to our client base."
                 productName="Kite Connect API"
                 learnMore="" />
             <LeftSection imageUrl="/media/varsity.png"
                 productName="Varsity mobile"
-                productDescription="An easy to grasp,collection of stock market lessons with-in depth coverage and illustrations.Content is broken down into bite-Size cards to help you learn on the  go."
+                productDescription="An easy-to-grasp collection of stock market lessons with in-depth coverage and illustrations. Content is broken down into bite-size cards to help you learn on the go."
                 tryDemo=""
                 learnMore=""
                 googlePlay=""
                 appStore="" />
-                <p>Want to know more about our technology stack?Checkout the Zerodha.tech blog.</p>
+            <p className="text-center mt-5 mb-5">Want to know more about our technology stack? Check out the Zerodha.tech blog.</p>
             <Universe />
 
         </div>
