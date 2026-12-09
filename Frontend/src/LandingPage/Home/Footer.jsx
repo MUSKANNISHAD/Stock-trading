@@ -13,20 +13,20 @@ export default function Footer() {
     }
   };
   return (
-    <div className="container border-top mb-5 mt-8 pt-5">
+    <div className="container border-top mb-5 mt-5 pt-5">
       <div className="row">
         <div className="col">
           <img src="/media/logo.svg" alt="logo" style={{ width: "50%" }} /> <br></br>
           <br></br>
-          <p> &copy; 2010-2024, not zerodha broking Ltd. <br></br>All rights reserves.</p>
+          <p> &copy; 2010-2024, Zerodha Broking Ltd. <br></br>All rights reserved.</p>
         </div>
         <div className="col">
           <h5>Company</h5>
           <Link to="/about" onClick={() => handleSamePageClick("/about")} style={{ textDecoration: "none" }}>About</Link><br></br>
-          <Link to="/products/" onClick={() => handleSamePageClick("/products/")} style={{ textDecoration: "none" }}>Products</Link><br></br>
+          <Link to="/products" onClick={() => handleSamePageClick("/products")} style={{ textDecoration: "none" }}>Products</Link><br></br>
           <Link to="/pricing" onClick={() => handleSamePageClick("/pricing")}style={{ textDecoration: "none" }}>Pricing</Link><br></br>
-          <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Refferal Programme</Link><br></br>
-          <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Carrers</Link><br></br>
+          <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Referral Programme</Link><br></br>
+          <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Careers</Link><br></br>
           <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Zerodha.tech</Link><br></br>
           <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Press & media</Link><br></br>
            <Link to="/" onClick={() => handleSamePageClick("/")}style={{ textDecoration: "none" }}>Zerodha care(CSR)</Link><br></br>

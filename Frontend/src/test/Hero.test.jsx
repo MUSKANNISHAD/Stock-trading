@@ -1,23 +1,45 @@
-import React from "react";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom/vitest";
-import { describe, test, expect } from "vitest";
+import { afterEach, describe, test, expect } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 import Hero from "../LandingPage/Home/Hero.jsx";
+import NotFound from "../LandingPage/NotFound.jsx";
 
-//test suite(collection of test cases)//often pronounce as sweet 
-//can run mutiple test cases at once
+afterEach(() => {
+    cleanup();
+});
 
 describe("Hero component", () => {
     test("renders hero image", () => {
-        render(<Hero />);
+        render(
+            <MemoryRouter>
+                <Hero />
+            </MemoryRouter>
+        );
         const heroImage = screen.getByAltText("Hero Image");
         expect(heroImage).toBeInTheDocument();
         expect(heroImage).toHaveAttribute("src", "/media/homeHero.png");
     });
+
     test("renders signUp Button", () => {
-        render(<Hero />);
-        const signUpButton = screen.getByRole("button", { name: "/Signup Now/" });
+        render(
+            <MemoryRouter>
+                <Hero />
+            </MemoryRouter>
+        );
+        const signUpButton = screen.getByRole("button", { name: /Signup Now/i });
         expect(signUpButton).toBeInTheDocument();
         expect(signUpButton).toHaveClass("btn-primary");
     });
-})
+});
+
+describe("NotFound component", () => {
+    test("renders 404 message", () => {
+        render(
+            <MemoryRouter>
+                <NotFound />
+            </MemoryRouter>
+        );
+        expect(screen.getByText(/404/i)).toBeInTheDocument();
+    });
+});

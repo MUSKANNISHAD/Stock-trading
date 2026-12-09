@@ -7,9 +7,9 @@ export default function Pricing() {
     <div>
       <div className="container mt-5"></div>
       <div className="row">
-        <div className="col-4 pl-5 text-center">
+        <div className="col-4 ps-5 text-center">
           <h1>Unbeatable Pricing</h1>
-          <p>We pioneered the concept of discount broking and price transparency in India.Flat fees and no hidden charges </p>
+          <p>We pioneered the concept of discount broking and price transparency in India. Flat fees and no hidden charges.</p>
           <a style={{ textDecoration: "none" }} href="#">See Pricing </a> <i className="fa-solid fa-arrow-right" style={{ color: "blue" }}></i>
 
         </div>
@@ -18,11 +18,11 @@ export default function Pricing() {
           <div className="row text-center">
             <div className="col border p-3">
               <h1 className='mb-3'>₹0</h1>
-              <p>Free equity deliver and<br></br> direct mutual funds</p>
+              <p>Free equity delivery and<br></br> direct mutual funds</p>
             </div>
             <div className="col border p-3">
               <h1 className='mb-3'>₹20</h1>
-              <p>Infraday and F&O</p>
+              <p>Intraday and F&amp;O</p>
             </div>
           </div>
         </div>
