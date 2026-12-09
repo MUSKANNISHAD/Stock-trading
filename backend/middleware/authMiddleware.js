@@ -2,7 +2,7 @@ import jwt from "jsonwebtoken";
 
 export const authenticateUser = (req, res, next) => {
     try {
-        const { token } = req.cookies;
+        const token = req.cookies?.token;
         if (!token) {
             return res.status(401).json({
                 message: "Authentication required",
@@ -18,7 +18,9 @@ export const authenticateUser = (req, res, next) => {
             });
         }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET, {
+            algorithms: ["HS256"]
+        });
 
         req.user = decoded;
         next();

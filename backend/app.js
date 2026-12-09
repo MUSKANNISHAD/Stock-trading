@@ -34,7 +34,9 @@ app.use(
             if (!origin || allowedOrigins.includes(origin)) {
                 return callback(null, true);
             }
-            return callback(new Error(`Origin ${origin} not allowed by CORS`));
+            const corsError = new Error(`Origin ${origin} not allowed by CORS`);
+            corsError.status = 403;
+            return callback(corsError);
         },
         credentials: true
     })
@@ -49,6 +51,13 @@ app.use(userRoutes);
 app.use(holdingsRoute);
 app.use(positionsRoute);
 app.use(orderRoute);
+
+app.use((req, res) => {
+    res.status(404).json({
+        message: "Route not found",
+        error: "NOT_FOUND"
+    });
+});
 
 app.use(errorHandler);
 

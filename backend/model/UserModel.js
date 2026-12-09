@@ -1,4 +1,4 @@
-import { model, mongoose, Schema } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const UserModel = new Schema({
     email: {
@@ -8,16 +8,13 @@ const UserModel = new Schema({
     },
     username: {
         type: String,
+        required: true,
+        trim: true
     },
     password: {
         type: String,
         required: true
-    },
-    token: {
-        type: String,
-        default:''
     }
-
-})
+});
 
 export default mongoose.model("User", UserModel);

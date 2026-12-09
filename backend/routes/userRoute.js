@@ -9,7 +9,7 @@ const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 router.post("/register", async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password } = req.body || {};
         if (!username || !password || !email) {
             return res.status(400).json({
                 message: "All fields are required",
@@ -63,7 +63,7 @@ router.post("/register", async (req, res) => {
         });
         await newUser.save();
 
-        return res.status(200).json({
+        return res.status(201).json({
             message: "Registration is successful, please log in",
             user: {
                 _id: newUser._id,
@@ -72,6 +72,13 @@ router.post("/register", async (req, res) => {
             }
         });
     } catch (err) {
+        if (err?.code === 11000) {
+            return res.status(409).json({
+                message: "User already exists",
+                error: "CONFLICT_ERROR"
+            });
+        }
+
         console.error("Registration error:", err);
 
         return res.status(500).json({
@@ -83,7 +90,7 @@ router.post("/register", async (req, res) => {
 
 router.post("/login", async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
         if (!password || !email) {
             return res.status(400).json({
                 message: "All fields are required",

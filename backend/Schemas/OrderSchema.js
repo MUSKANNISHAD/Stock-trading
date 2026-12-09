@@ -4,7 +4,8 @@ export const OrderSchema = new Schema(
     {
         name: {
             type: String,
-            required: true
+            required: true,
+            trim: true
         },
         qty: {
             type: Number,
@@ -14,7 +15,7 @@ export const OrderSchema = new Schema(
         price: {
             type: Number,
             required: true,
-            min: 2000
+            min: 0.01
         },
         mode: {
             type: String,
