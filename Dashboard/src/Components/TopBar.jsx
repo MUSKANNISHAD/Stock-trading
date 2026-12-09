@@ -1,8 +1,7 @@
-import React from "react";
 import Menu from "./Menu.jsx";
 import "./TopBar.css";
 
-export default function TopBar() {
+export default function TopBar({ user }) {
     return (
         <header className="topbar-container">
 
@@ -32,7 +31,7 @@ export default function TopBar() {
             </div>
 
             {/* Navigation */}
-            <Menu />
+            <Menu user={user} />
 
         </header>
     );

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import "./Menu.css";
 
@@ -11,8 +11,45 @@ const navigationLinks = [
     { label: "Apps", path: "/App" },
 ];
 
-export default function Menu() {
+const getInitials = (name) => {
+    if (!name || typeof name !== "string") return "ZU";
+    const parts = name.trim().split(/\s+/);
+    if (parts.length >= 2) {
+        return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+    }
+    return parts[0].slice(0, 2).toUpperCase() || "ZU";
+};
+
+export default function Menu({ user }) {
     const [isProfileDropDown, setIsProfileDropDown] = useState(false);
+    const profileRef = useRef(null);
+
+    useEffect(() => {
+        if (!isProfileDropDown) return;
+
+        const handleClickOutside = (event) => {
+            if (profileRef.current && !profileRef.current.contains(event.target)) {
+                setIsProfileDropDown(false);
+            }
+        };
+
+        const handleEscape = (event) => {
+            if (event.key === "Escape") {
+                setIsProfileDropDown(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleClickOutside);
+        document.addEventListener("keydown", handleEscape);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+            document.removeEventListener("keydown", handleEscape);
+        };
+    }, [isProfileDropDown]);
+
+    const displayName = user?.username || "User Name";
+    const displayEmail = user?.email || "user@example.com";
+    const initials = getInitials(user?.username);
 
     return (
         <div className="menu-container">
@@ -41,17 +78,20 @@ export default function Menu() {
                 </nav>
 
                 {/* User Profile */}
-                <div className="profile-wrapper">
+                <div className="profile-wrapper" ref={profileRef}>
 
                     <button
+                        type="button"
                         className="profile"
+                        aria-expanded={isProfileDropDown}
+                        aria-haspopup="menu"
                         onClick={() =>
                             setIsProfileDropDown(!isProfileDropDown)
                         }
                     >
-                        <div className="avatar">ZU</div>
+                        <span className="avatar">{initials}</span>
 
-                        <span className="username">USERID</span>
+                        <span className="username">{user?.username || "USERID"}</span>
 
                         <span className="profile-arrow">
                             {isProfileDropDown ? "▲" : "▼"}
@@ -62,15 +102,15 @@ export default function Menu() {
                         <div className="profile-dropdown">
 
                             <div className="dropdown-user">
-                                <div className="avatar">ZU</div>
+                                <span className="avatar">{initials}</span>
 
                                 <div>
                                     <p className="dropdown-name">
-                                        User Name
+                                        {displayName}
                                     </p>
 
                                     <p className="dropdown-email">
-                                        user@example.com
+                                        {displayEmail}
                                     </p>
                                 </div>
                             </div>
