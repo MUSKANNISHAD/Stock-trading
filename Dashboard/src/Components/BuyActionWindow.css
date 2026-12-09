@@ -181,7 +181,7 @@
     background: #4184f3;
   }
   
-  /* sudo selectors */
+  /* pseudo-selectors */
   .tab button::after {
     content: "";
     width: 100%;
@@ -195,10 +195,6 @@
     outline: none;
     border: 0.7px solid rgb(49, 49, 49);
     border-radius: 2px;
-  }
-  
-  .inputs fieldset input:focus {
-    outline: none;
   }
   
   .inputs fieldset input:focus {

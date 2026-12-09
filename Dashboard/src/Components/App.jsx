@@ -1,9 +1,20 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function App() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedApp, setSelectedApp] = useState(null);
+
+  useEffect(() => {
+    if (!selectedApp) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedApp(null);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [selectedApp]);
 
   const apps = [
     {
@@ -162,6 +173,7 @@ export default function App() {
       <div style={{ marginBottom: "25px" }}>
         <input
           type="text"
+          aria-label="Search apps, tools, and calculators"
           placeholder="🔎  Search apps, tools, calculators..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
@@ -354,6 +366,9 @@ export default function App() {
           }}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedApp.name}
             onClick={(e) => e.stopPropagation()}
             style={{
               background: "#ffffff",
