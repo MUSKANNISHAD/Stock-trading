@@ -1,20 +1,15 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-
 export default function Funds() {
   return (
     <>
       <div className="funds">
         <p>Instant, zero-cost fund transfers with UPI </p>
-        <Link className="btn btn-green">Add funds</Link>
-        <Link className="btn btn-blue">Withdraw</Link>
+        <button type="button" className="btn btn-green">Add funds</button>
+        <button type="button" className="btn btn-blue">Withdraw</button>
       </div>
 
       <div className="row">
         <div className="col">
-          <span>
-            <p>Equity</p>
-          </span>
+          <span>Equity</span>
 
           <div className="table">
             <div className="data">
@@ -33,10 +28,6 @@ export default function Funds() {
             <div className="data">
               <p>Opening Balance</p>
               <p>4,043.10</p>
-            </div>
-            <div className="data">
-              <p>Opening Balance</p>
-              <p>3736.40</p>
             </div>
             <div className="data">
               <p>Payin</p>
@@ -77,7 +68,7 @@ export default function Funds() {
         <div className="col">
           <div className="commodity">
             <p>You don't have a commodity account</p>
-            <Link className="btn btn-blue">Open Account</Link>
+            <button type="button" className="btn btn-blue">Open Account</button>
           </div>
         </div>
       </div>

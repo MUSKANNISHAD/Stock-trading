@@ -1,13 +1,11 @@
-import React, { useState } from 'react'
-
+import { createContext, useState } from 'react';
 import { BuyActionWindow } from "./BuyActionWindow.jsx";
 
-
-export const GeneralContext = React.createContext({
-
-  openBuyWindow: (uid) => { },
-  closeBuyWindow: () => { },
-})
+// eslint-disable-next-line react-refresh/only-export-components
+export const GeneralContext = createContext({
+  openBuyWindow: () => {},
+  closeBuyWindow: () => {},
+});
 
 
 export const GeneralContextProvider = (props) => {

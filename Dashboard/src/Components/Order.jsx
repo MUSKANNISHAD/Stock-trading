@@ -1,18 +1,19 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { ClientServer } from "../ClientServer";
 import "./Order.css";
 
 export default function Order() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         const response = await ClientServer.get("/allOrders");
-        setOrders(response.data);
-      } catch (error) {
-        console.error("Failed to fetch orders:", error);
+        setOrders(Array.isArray(response.data) ? response.data : []);
+      } catch (err) {
+        setError(err.response?.data?.message || "Failed to load orders.");
       } finally {
         setLoading(false);
       }
@@ -22,7 +23,8 @@ export default function Order() {
   }, []);
 
   const formatPrice = (price) => {
-    return Number(price).toLocaleString("en-IN", {
+    const numericPrice = Number(price);
+    return (Number.isFinite(numericPrice) ? numericPrice : 0).toLocaleString("en-IN", {
       style: "currency",
       currency: "INR",
       minimumFractionDigits: 2,
@@ -34,6 +36,17 @@ export default function Order() {
       <div className="orders-page">
         <div className="orders-loading">
           Loading your orders...
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="orders-page">
+        <div className="orders-empty">
+          <h3>Unable to load orders</h3>
+          <p>{error}</p>
         </div>
       </div>
     );
